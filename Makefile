@@ -5,16 +5,17 @@
 ## task01
 ##
 
-SRC	=	minishell.c	\
-		print_arg.c
+SRC	=	sokoban.c	\
+		src/load_file_in_mem.c	\
+		src/my_str_to_word_array.c	\
+		src/movements.c
 
 OBJ	=	$(SRC)
 
-NAME = mysh
+NAME = sokoban
 
-$(NAME):
-	gcc -o $(NAME) $(SRC) -I include/ -L lib/my/ -lmy -g
-
+$(NAME):	makelib
+		gcc -o $(NAME) $(SRC) -I include/ -L lib/my/ -lmy -lncurses -g
 
 all:	makelib
 
