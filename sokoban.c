@@ -16,11 +16,11 @@ void initialisation()
     curs_set(0);
 }
 
-void loop(char **str, int x, int y)
+void loop(char **str, int x, int y, int max)
 {
     while (getch() != 32) {
         str[y][x] = 'P';
-        for (int i = 0; i < 11; i++)
+        for (int i = 0; i < max; i++)
             mvprintw(LINES/2 - 11/2 + i, (COLS / 2) - my_strlen(str[i]), str[i]);
         if (getch() == KEY_RIGHT)
             x = move_right(str, x, y);
@@ -38,6 +38,11 @@ void launch(char **str, char *full)
 {
     int x = 0;
     int y = 0;
+    int max = 0;
+
+    for (int i = 0; full[i] != '\0'; i++)
+        if (full[i] == '\n')
+            max++;
 
     for (int i = 0; full[i] != 'P'; i++) {
         if (full[i] == '\n') {
@@ -47,7 +52,7 @@ void launch(char **str, char *full)
         else
             x++;
     }
-    loop(str, x, y);
+    loop(str, x, y, max + 1);
 }
 
 int main(int argc, char **av)
