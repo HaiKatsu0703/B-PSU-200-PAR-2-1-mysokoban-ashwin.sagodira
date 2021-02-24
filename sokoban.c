@@ -16,8 +16,22 @@ void initialisation()
     curs_set(0);
 }
 
+int verification(char **str)
+{
+    int count = 0;
+    for (int i = 0; str[i] != NULL; i++) {
+        for (int j = 0; str[i][j] != '\0'; j++)
+            if (str[i][j] == 'O')
+                count++;
+    }
+    if (count != 0)
+        return 1;
+    return 0;
+}
+
 void loop(char **str, int x, int y, int max)
 {
+    int z = 0;
     while (getch() != 32) {
         str[y][x] = 'P';
         for (int i = 0; i < max; i++)
@@ -31,6 +45,8 @@ void loop(char **str, int x, int y, int max)
         if (getch() == KEY_DOWN)
             y = move_down(str, x, y);
         refresh();
+        if (verification(str) != 1)
+            break;
     }
 }
 

@@ -11,6 +11,10 @@
 #include "my.h"
 #include <ncurses.h>
 
+struct BAN
+{
+   int count;
+};
 
 char *load_file_in_mem(char const *filepath);
 char **my_str_to_word_array(char *str);
