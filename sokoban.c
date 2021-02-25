@@ -34,7 +34,7 @@ void loop(char **str, int x, int y, int max)
     int z = 0;
     while (getch() != 32) {
         str[y][x] = 'P';
-        for (int i = 0; i < max; i++)
+        for (int i = 0; i < max - 1; i++)
             mvprintw(LINES/2 - 11/2 + i, (COLS / 2) - my_strlen(str[i]), str[i]);
         if (getch() == KEY_RIGHT)
             x = move_right(str, x, y);
