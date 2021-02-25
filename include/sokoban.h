@@ -13,7 +13,7 @@
 
 struct BAN
 {
-   int count;
+   int get;
 };
 
 char *load_file_in_mem(char const *filepath);

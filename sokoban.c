@@ -32,17 +32,19 @@ int verification(char **str)
 void loop(char **str, int x, int y, int max)
 {
     int z = 0;
-    while (getch() != 32) {
+    int get = getch();
+    while (get != 32) {
+        get = getch();
         str[y][x] = 'P';
         for (int i = 0; i < max - 1; i++)
             mvprintw(LINES/2 - 11/2 + i, (COLS / 2) - my_strlen(str[i]), str[i]);
-        if (getch() == KEY_RIGHT)
+        if (get == 261)
             x = move_right(str, x, y);
-        if (getch() == KEY_LEFT)
+        if (get == 260)
             x = move_left(str, x, y);
-        if (getch() == KEY_UP)
+        if (get == 259)
             y = move_up(str, x, y);
-        if (getch() == KEY_DOWN)
+        if (get == 258)
             y = move_down(str, x, y);
         refresh();
         if (verification(str) != 1)
