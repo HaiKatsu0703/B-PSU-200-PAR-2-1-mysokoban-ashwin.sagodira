@@ -12,7 +12,7 @@ SRC	=	sokoban.c	\
 
 OBJ	=	$(SRC)
 
-NAME = sokoban
+NAME = my_sokoban
 
 $(NAME):	makelib
 		gcc -o $(NAME) $(SRC) -I include/ -L lib/my/ -lmy -lncurses -g
