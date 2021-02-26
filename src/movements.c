@@ -11,7 +11,8 @@ int move_right(char **str, int x, int y)
 {
     if (str[y][x + 1] == '#')
         return x;
-    if (str[y][x + 1] == 'X' && str[y][x + 2] == '#')
+    if ((str[y][x + 1] == 'X' && str[y][x + 2] == '#') ||
+     (str[y][x + 1] == 'X' && str[y][x + 2] == 'X'))
         return x;
 
     if (str[y][x + 1] == 'X' && str[y][x + 2] != '#')
@@ -25,7 +26,8 @@ int move_left(char **str, int x, int y)
 {
     if (str[y][x - 1] == '#')
         return x;
-    if (str[y][x - 1] == 'X' && str[y][x - 2] == '#')
+    if ((str[y][x - 1] == 'X' && str[y][x - 2] == '#') ||
+     (str[y][x - 1] == 'X' && str[y][x - 2] == 'X'))
         return x;
 
     if (str[y][x - 1] == 'X' && str[y][x - 2] != '#')
@@ -38,7 +40,8 @@ int move_up(char **str, int x, int y)
 {
     if (str[y - 1][x] == '#')
         return y;
-    if (str[y - 1][x] == 'X' && str[y - 2][x] == '#')
+    if ((str[y - 1][x] == 'X' && str[y - 2][x] == '#') ||
+     (str[y - 1][x] == 'X' && str[y - 2][x] == 'X'))
         return y;
 
     if (str[y - 1][x] == 'X' && str[y - 2][x] != '#')
@@ -52,7 +55,8 @@ int move_down(char **str, int x, int y)
 {
     if (str[y + 1][x] == '#')
         return y;
-    if (str[y + 1][x] == 'X' && str[y + 2][x] == '#')
+    if ((str[y + 1][x] == 'X' && str[y + 2][x] == '#') ||
+     (str[y + 1][x] == 'X' && str[y + 2][x] == 'X'))
         return y;
 
     if (str[y + 1][x] == 'X' && str[y + 2][x] != '#')
