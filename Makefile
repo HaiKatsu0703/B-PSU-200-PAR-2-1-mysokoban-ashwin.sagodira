@@ -8,7 +8,8 @@
 SRC	=	sokoban.c	\
 		src/load_file_in_mem.c	\
 		src/my_str_to_word_array.c	\
-		src/movements.c
+		src/movements.c	\
+		src/endgame.c
 
 OBJ	=	$(SRC)
 

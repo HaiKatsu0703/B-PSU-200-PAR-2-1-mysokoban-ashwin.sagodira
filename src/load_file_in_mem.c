@@ -35,9 +35,3 @@ char *load_file_in_mem(char const *filepath)
     close(fd);
     return str;
 }
-//int main(int ac, char **av)
-//{
-//    char *str = load_file_in_mem(av[1]);
-//    my_putstr(str);
-//    return 0;
-//}
