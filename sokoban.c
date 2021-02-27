@@ -39,7 +39,7 @@ int loop(char **str, int x, int y, int max)
             y = move_up(str, x, y);
         if (get == 258)
             y = move_down(str, x, y);
-        if ((z = check_mate(str)) != 0 || (z = verification(str)) == 0)
+        if ((z = verification(str)) == 0 || (z = check_mate(str)) != 0)
             break;
     }
     return z;
