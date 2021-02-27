@@ -70,7 +70,12 @@ int launch(char **str, char *full)
 
 int main(int argc, char **av)
 {
+    if (av[1][0] == '-' && av[1][1] == 'h') {
+        help();
+        return 0;
+    }
     struct test bla;
+
     initialisation(bla);
     char *full = load_file_in_mem(av[1]);
     char **str = my_str_to_word_array(full, bla);

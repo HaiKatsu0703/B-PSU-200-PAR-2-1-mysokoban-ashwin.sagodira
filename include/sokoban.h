@@ -26,6 +26,7 @@ int move_up(char **str, int x, int y);
 int move_down(char **str, int x, int y);
 int verification(char **str);
 int check_mate(char **str);
+void help(void);
 
 
 #endif
