@@ -11,14 +11,15 @@ SRC	=	sokoban.c	\
 		src/movements.c	\
 		src/endgame.c
 
-OBJ	=	$(SRC)
+OBJ	=	$(SRC:.c=.o)
 
 NAME = my_sokoban
 
-$(NAME):	makelib
+all:	$(NAME)
+
+$(NAME):
 		gcc -o $(NAME) $(SRC) -I include/ -L lib/my/ -lmy -lncurses -g
 
-all:	makelib
 
 makelib:
 	make -C lib/my
@@ -34,4 +35,6 @@ clean:
 
 fclean: clean
 
-re: fclean $(NAME)
+re: fclean all
+
+.PHONY: all makelib clean fclean re

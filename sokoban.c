@@ -79,6 +79,11 @@ int main(int argc, char **av)
     initialisation(bla);
     char *full = load_file_in_mem(av[1]);
     char **str = my_str_to_word_array(full, bla);
+    for (int i = 0; str[i] != NULL; i++)
+        for (int j = 0; str[i][j] != '\0'; j++)
+            if (str[i][j] != 'O' && str[i][j] != 'P' && str[i][j] != '#' &&
+             str[i][j] != 'X' && str[i][j] != ' ' && str[i][j] != '!')
+                return 84;
     int i = 0;
 
     i = launch(str, full);
