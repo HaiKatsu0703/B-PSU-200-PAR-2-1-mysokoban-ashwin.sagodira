@@ -18,8 +18,12 @@ struct test {
     int pos;
 };
 
+void initialisation(struct test bla);
+int check_map(char **str);
 char *load_file_in_mem(char const *filepath);
 char **my_str_to_word_array(char *str, struct test bla);
+int launch(char **str, char *full);
+int loop(char **str, int x, int y, int max);
 int move_right(char **str, int x, int y);
 int move_left(char **str, int x, int y);
 int move_up(char **str, int x, int y);

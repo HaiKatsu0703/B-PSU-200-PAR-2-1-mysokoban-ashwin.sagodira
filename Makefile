@@ -6,8 +6,10 @@
 ##
 
 SRC	=	sokoban.c	\
+		src/init.c	\
 		src/load_file_in_mem.c	\
 		src/my_str_to_word_array.c	\
+		src/game_loop.c	\
 		src/movements.c	\
 		src/endgame.c
 

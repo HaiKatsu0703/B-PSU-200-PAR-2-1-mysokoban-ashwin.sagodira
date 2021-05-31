@@ -7,85 +7,44 @@
 
 #include "sokoban.h"
 
-void initialisation(struct test bla)
+void help(void)
 {
-    initscr();
-    noecho();
-    nodelay(stdscr, true);
-    keypad(stdscr, true);
-    curs_set(0);
-    refresh();
-    bla.line = 0;
-    bla.cols = 0;
-    bla.count = 0;
-    bla.pos = 0;
+    my_putstr("USAGE\n");
+    my_putstr("    ./my_sokoban map\n");
+    my_putstr("DESCRIPTION\n");
+    my_putstr("    map file representing the warehouse map, containing '#'");
+    my_putstr(" for walls,\n");
+    my_putstr("    'P' for the player, 'X' for boxes");
+    my_putstr(" and 'O' for storage locations.\n");
 }
 
-int loop(char **str, int x, int y, int max)
+int error_handling(int ac)
 {
-    int z = 0;
-    int get = getch();
-    while (get != 32) {
-        get = getch();
-        str[y][x] = 'P';
-        for (int i = 0; i < max - 1; i++)
-            mvprintw(LINES/2 - 11/2 + i, (COLS / 2) - my_strlen(str[i]),
-            str[i]);
-        if (get == 261)
-            x = move_right(str, x, y);
-        if (get == 260)
-            x = move_left(str, x, y);
-        if (get == 259)
-            y = move_up(str, x, y);
-        if (get == 258)
-            y = move_down(str, x, y);
-        if ((z = verification(str)) == 0 || (z = check_mate(str)) != 0)
-            break;
+    if (ac != 2) {
+        my_putstr("Wrong number of arguments\n");
+        return 1;
     }
-    return z;
-}
-
-int launch(char **str, char *full)
-{
-    int x = 0;
-    int y = 0;
-    int max = 0;
-    int z = 0;
-
-    for (int i = 0; full[i] != '\0'; i++)
-        if (full[i] == '\n')
-            max++;
-
-    for (int i = 0; full[i] != 'P'; i++) {
-        if (full[i] == '\n') {
-            y++;
-            x = 0;
-        }
-        else
-            x++;
-    }
-    z = loop(str, x, y, max + 1);
-    return z;
+    return 0;
 }
 
 int main(int argc, char **av)
 {
+    struct test bla;
+    int i = 0;
+    char *full = NULL;
+    char **str = NULL;
+
+    if (error_handling(argc) == 1)
+        return 84;
     if (av[1][0] == '-' && av[1][1] == 'h') {
         help();
         return 0;
     }
-    struct test bla;
-
     initialisation(bla);
-    char *full = load_file_in_mem(av[1]);
-    char **str = my_str_to_word_array(full, bla);
-    for (int i = 0; str[i] != NULL; i++)
-        for (int j = 0; str[i][j] != '\0'; j++)
-            if (str[i][j] != 'O' && str[i][j] != 'P' && str[i][j] != '#' &&
-             str[i][j] != 'X' && str[i][j] != ' ' && str[i][j] != '!')
-                return 84;
-    int i = 0;
-
+    full = load_file_in_mem(av[1]);
+    str = my_str_to_word_array(full, bla);
+    if (check_map(str) == 1)
+        return 84;
     i = launch(str, full);
     endwin();
     return i;

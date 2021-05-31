@@ -7,22 +7,6 @@
 
 #include "sokoban.h"
 
-void help(void)
-{
-    my_putstr("USAGE");
-    my_putstr("\n");
-    my_putstr("    ./my_sokoban map");
-    my_putstr("\n");
-    my_putstr("DESCRIPTION");
-    my_putstr("\n");
-    my_putstr("    map file representing the warehouse map, containing '#'");
-    my_putstr(" for walls,");
-    my_putstr("\n");
-    my_putstr("    'P' for the player, 'X' for boxes");
-    my_putstr(" and 'O' for storage locations.");
-    my_putstr("\n");
-}
-
 int verification(char **str)
 {
     int count = 0;
