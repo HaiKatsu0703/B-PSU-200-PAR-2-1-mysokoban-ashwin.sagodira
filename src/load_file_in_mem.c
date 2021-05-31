@@ -16,19 +16,17 @@
 char *load_file_in_mem(char const *filepath)
 {
     struct stat buff;
+    ssize_t value = 0;
     int res_stat = stat(filepath, &buff);
     int fd = open(filepath, O_RDONLY);
+    char * str = NULL;
 
     if (res_stat == -1)
         return NULL;
-
-    char *str = malloc(sizeof(char) * buff.st_size);
-
+    str = malloc(sizeof(char) * buff.st_size);
     if (str == NULL)
         exit(84);
-
-    ssize_t value = read(fd, str, buff.st_size);
-
+    value = read(fd, str, buff.st_size);
     if (value != buff.st_size)
         return NULL;
     str[my_strlen(str)] = '\0';

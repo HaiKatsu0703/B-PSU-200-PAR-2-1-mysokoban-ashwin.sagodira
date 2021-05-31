@@ -38,7 +38,6 @@ int launch(char **str, char *full)
     for (int i = 0; full[i] != '\0'; i++)
         if (full[i] == '\n')
             max++;
-
     for (int i = 0; full[i] != 'P'; i++) {
         if (full[i] == '\n') {
             y++;
