@@ -13,6 +13,8 @@
 
 typedef struct sokoban_s {
     char **str;
+    int x;
+    int y;
     int line;
     int cols;
     int count;
@@ -25,11 +27,11 @@ int check_map(char **str);
 char *load_file_in_mem(char const *filepath);
 void my_str_to_word_array(char *str, sokoban_t *sk);
 int launch(char *full, sokoban_t *sk);
-int loop(int x, int y, int max, sokoban_t *sk);
-int move_right(sokoban_t *sk, int x, int y);
-int move_left(sokoban_t *sk, int x, int y);
-int move_up(sokoban_t *sk, int x, int y);
-int move_down(sokoban_t *sk, int x, int y);
+int loop(int max, sokoban_t *sk);
+void move_right(sokoban_t *sk);
+void move_left(sokoban_t *sk);
+void move_up(sokoban_t *sk);
+void move_down(sokoban_t *sk);
 int verification(char **str);
 int check_mate(char **str);
 void help(void);

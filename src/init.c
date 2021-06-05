@@ -20,6 +20,8 @@ void initialisation(sokoban_t *sk)
     sk->cols = 0;
     sk->count = 0;
     sk->pos = 0;
+    sk->x = 0;
+    sk->y = 0;
 }
 
 int check_map(char **str)
