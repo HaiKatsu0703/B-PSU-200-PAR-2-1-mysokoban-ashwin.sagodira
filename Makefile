@@ -16,7 +16,7 @@ SRC	=	sokoban.c	\
 
 OBJ = $(SRC:.c=.o)
 
-CFLAGS += -I./include
+CFLAGS += -I./include -g3
 
 LIB	=	-L./lib/my -lmy -lncurses
 

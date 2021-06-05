@@ -11,7 +11,7 @@ int verification(sokoban_t *sk)
 {
     int count = 0;
 
-    for (int i = 0; i < sk->max; i++) {
+    for (int i = 0; i < sk->cols; i++) {
         for (int j = 0; j < my_strlen(sk->str[0]); j++)
             if (sk->nb[i][j] == 1)
                 count++;

@@ -12,7 +12,7 @@ void my_str_to_word_array(char *str, sokoban_t *sk)
 {
     char *test = NULL;
 
-    for (sk->line = 0; str[sk->line] != '\n'; sk->line++)
+    for (sk->line = 0; str[sk->line] != '\n'; sk->line++);
     for (int i = 0; str[i] != '\0'; i++)
         if (str[i] == '\n')
             sk->cols++;

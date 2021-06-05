@@ -15,7 +15,7 @@ void map_nb(sokoban_t *sk)
     int len = my_strlen(sk->str[0]);
 
     sk->nb = malloc(sizeof(int *) * sk->max - 1);
-    for (int i = 0; i != sk->max; i++) {
+    for (int i = 0; i != sk->cols; i++) {
         line = malloc(sizeof(int) * len);
         for (int y = 0; y < len; y++) {
             if (sk->str[i][y] == 'O')
@@ -42,7 +42,7 @@ int loop(sokoban_t *sk)
         get == 259 ? move_up(sk) : 0;
         get == 258 ? move_down(sk) : 0;
         get == 261 ? move_right(sk) : 0;
-        for (int i = 0; i < sk->max; i++)
+        for (int i = 0; i < sk->cols; i++)
             mvprintw(LINES / 2 - 11 / 2 + i, (COLS / 2) - my_strlen(sk->str[i]),
             sk->str[i]);
     }
@@ -62,11 +62,31 @@ int launch(char *full, sokoban_t *sk)
     return z;
 }
 
+char *check(char *line)
+{
+    char *new_line = NULL;
+    int len = my_strlen(line);
+    int pos = 0;
+
+    for (int i = 0; line[i] != '\0'; i++, pos++)
+        if (line[pos] == '\n' && (line[pos + 1] == '\n' || line[pos + 1]
+        == '\0'))
+            pos -= 1;
+    if (len != pos) {
+        new_line = malloc(sizeof(char) * pos);
+        for (int i = 0; i != pos; i++)
+            new_line[i] = line[i];
+        new_line[pos] = '\0';
+        return new_line;
+    }
+    return line;
+}
+
 int sokoban(char **av)
 {
     sokoban_t sk;
     char *full = NULL;
-    char **str = NULL;
+    char *line = NULL;
     int i = 0;
 
     initialisation(&sk);
@@ -75,7 +95,8 @@ int sokoban(char **av)
         my_putstr("Not a file\n");
         return 84;
     }
-    my_str_to_word_array(full, &sk);
+    line = check(full);
+    my_str_to_word_array(line, &sk);
     if (check_map(sk.str) == 1)
         return 84;
     i = launch(full, &sk);

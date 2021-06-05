@@ -18,7 +18,7 @@ void initialisation(sokoban_t *sk)
     sk->str = NULL;
     sk->nb = NULL;
     sk->line = 0;
-    sk->cols = 0;
+    sk->cols = 1;
     sk->count = 0;
     sk->max = 0;
     sk->pos = 0;
