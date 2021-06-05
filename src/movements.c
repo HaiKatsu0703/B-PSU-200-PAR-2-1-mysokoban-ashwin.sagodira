@@ -7,58 +7,60 @@
 
 #include "sokoban.h"
 
-int move_right(char **str, int x, int y)
+int move_right(sokoban_t *sk, int x, int y)
 {
-    if (str[y][x + 1] == '#')
-        return x;
-    if ((str[y][x + 1] == 'X' && str[y][x + 2] == '#') ||
-    (str[y][x + 1] == 'X' && str[y][x + 2] == 'X'))
-        return x;
-    if (str[y][x + 1] == 'X' && str[y][x + 2] != '#')
-        str[y][x + 2] = 'X';
-    str[y][x] = ' ';
+    //if (sk->str[y][x + 1] == '#')
+    //    return x;
+    //if ((sk->str[y][x + 1] == 'X' && sk->str[y][x + 2] == '#') ||
+    //(sk->str[y][x + 1] == 'X' && sk->str[y][x + 2] == 'X'))
+    //    return x;
+    //if (sk->str[y][x + 1] == 'X' && sk->str[y][x + 2] != '#')
+    //    sk->str[y][x + 2] = 'X';
+    //sk->str[y][x] = ' ';
+    sk->str[y][x + 1] = 'a';
+    sk->str[y][x + 1] = 'a';
     x++;
     return x;
 }
 
-int move_left(char **str, int x, int y)
+int move_left(sokoban_t *sk, int x, int y)
 {
-    if (str[y][x - 1] == '#')
+    if (sk->str[y][x - 1] == '#')
         return x;
-    if ((str[y][x - 1] == 'X' && str[y][x - 2] == '#') ||
-    (str[y][x - 1] == 'X' && str[y][x - 2] == 'X'))
+    if ((sk->str[y][x - 1] == 'X' && sk->str[y][x - 2] == '#') ||
+    (sk->str[y][x - 1] == 'X' && sk->str[y][x - 2] == 'X'))
         return x;
-    if (str[y][x - 1] == 'X' && str[y][x - 2] != '#')
-        str[y][x - 2] = 'X';
-    str[y][x] = ' ';
+    if (sk->str[y][x - 1] == 'X' && sk->str[y][x - 2] != '#')
+        sk->str[y][x - 2] = 'X';
+    sk->str[y][x] = ' ';
     x--;
     return x;
 }
 
-int move_up(char **str, int x, int y)
+int move_up(sokoban_t *sk, int x, int y)
 {
-    if (str[y - 1][x] == '#')
+    if (sk->str[y - 1][x] == '#')
         return y;
-    if ((str[y - 1][x] == 'X' && str[y - 2][x] == '#') ||
-    (str[y - 1][x] == 'X' && str[y - 2][x] == 'X'))
+    if ((sk->str[y - 1][x] == 'X' && sk->str[y - 2][x] == '#') ||
+    (sk->str[y - 1][x] == 'X' && sk->str[y - 2][x] == 'X'))
         return y;
-    if (str[y - 1][x] == 'X' && str[y - 2][x] != '#')
-        str[y - 2][x] = 'X';
-    str[y][x] = ' ';
+    if (sk->str[y - 1][x] == 'X' && sk->str[y - 2][x] != '#')
+        sk->str[y - 2][x] = 'X';
+    sk->str[y][x] = ' ';
     y--;
     return y;
 }
 
-int move_down(char **str, int x, int y)
+int move_down(sokoban_t *sk, int x, int y)
 {
-    if (str[y + 1][x] == '#')
+    if (sk->str[y + 1][x] == '#')
         return y;
-    if ((str[y + 1][x] == 'X' && str[y + 2][x] == '#') ||
-    (str[y + 1][x] == 'X' && str[y + 2][x] == 'X'))
+    if ((sk->str[y + 1][x] == 'X' && sk->str[y + 2][x] == '#') ||
+    (sk->str[y + 1][x] == 'X' && sk->str[y + 2][x] == 'X'))
         return y;
-    if (str[y + 1][x] == 'X' && str[y + 2][x] != '#')
-        str[y + 2][x] = 'X';
-    str[y][x] = ' ';
+    if (sk->str[y + 1][x] == 'X' && sk->str[y + 2][x] != '#')
+        sk->str[y + 2][x] = 'X';
+    sk->str[y][x] = ' ';
     y++;
     return y;
 }

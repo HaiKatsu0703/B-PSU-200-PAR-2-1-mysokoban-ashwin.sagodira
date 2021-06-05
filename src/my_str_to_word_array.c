@@ -8,26 +8,25 @@
 #include "sokoban.h"
 #include <stdlib.h>
 
-char **my_str_to_word_array(char *str, struct test bla)
+void my_str_to_word_array(char *str, sokoban_t *sk)
 {
-    char **new_str = NULL;
     char *test = NULL;
 
-    for (bla.line = 0; str[bla.line] != '\n'; bla.line++)
+    for (sk->line = 0; str[sk->line] != '\n'; sk->line++)
     for (int i = 0; str[i] != '\0'; i++)
         if (str[i] == '\n')
-            bla.cols++;
-    new_str = malloc(sizeof(char *) * bla.line * bla.cols + 1);
+            sk->cols++;
+    sk->str = malloc(sizeof(char *) * sk->line * sk->cols + 1);
     for (int i = 0; str[i] != '\0'; i++) {
-        test = malloc(sizeof(char) * bla.line);
+        test = malloc(sizeof(char) * sk->line);
         while (str[i] != '\n' && str[i] != '\0') {
-            test[bla.pos] = str[i];
-            bla.pos++;
+            test[sk->pos] = str[i];
+            sk->pos++;
             i++;
         }
         if (str[i] == '\n' || str[i] == '\0') {
-            new_str[bla.count] = test;
-            bla.count++;
-            bla.pos = 0;}}
-    return new_str;
+            sk->str[sk->count] = test;
+            sk->count++;
+            sk->pos = 0;}
+        }
 }

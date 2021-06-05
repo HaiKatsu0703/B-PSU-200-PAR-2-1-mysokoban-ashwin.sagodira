@@ -7,28 +7,28 @@
 
 #include "sokoban.h"
 
-int loop(char **str, int x, int y, int max)
+int loop(int x, int y, int max, sokoban_t *sk)
 {
     int z = 0;
     int get = getch();
 
     while (get != 32) {
         get = getch();
-        str[y][x] = 'P';
+        //sk->str[y][x] = 'P';
         for (int i = 0; i < max; i++)
-            mvprintw(LINES / 2 - 11 / 2 + i, (COLS / 2) - my_strlen(str[i]), 
-            str[i]);
-        get == 261 ? x = move_right(str, x, y) : 0;
-        get == 260 ? x = move_left(str, x, y) : 0;
-        get == 259 ? y = move_up(str, x, y) : 0;
-        get == 258 ? y = move_down(str, x, y) : 0;
-        if ((z = verification(str)) == 0 || (z = check_mate(str)) != 0)
+            mvprintw(LINES / 2 - 11 / 2 + i, (COLS / 2) - my_strlen(sk->str[i]), 
+            sk->str[i]);
+        get == 261 ? x = move_right(sk, x, y) : 0;
+        get == 260 ? x = move_left(sk, x, y) : 0;
+        get == 259 ? y = move_up(sk, x, y) : 0;
+        get == 258 ? y = move_down(sk, x, y) : 0;
+        if ((z = verification(sk->str)) == 0 || (z = check_mate(sk->str)) != 0)
             break;
     }
     return z;
 }
 
-int launch(char **str, char *full)
+int launch(char *full, sokoban_t *sk)
 {
     int x = 0;
     int y = 0;
@@ -46,6 +46,7 @@ int launch(char **str, char *full)
         else
             x++;
     }
-    z = loop(str, x, y, max + 1);
+    sk->max = max;
+    z = loop(x, y, max + 1, sk);
     return z;
 }

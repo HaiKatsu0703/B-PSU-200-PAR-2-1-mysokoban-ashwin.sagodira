@@ -7,7 +7,7 @@
 
 #include "sokoban.h"
 
-void initialisation(struct test bla)
+void initialisation(sokoban_t *sk)
 {
     initscr();
     noecho();
@@ -15,10 +15,11 @@ void initialisation(struct test bla)
     keypad(stdscr, true);
     curs_set(0);
     refresh();
-    bla.line = 0;
-    bla.cols = 0;
-    bla.count = 0;
-    bla.pos = 0;
+    sk->str = NULL;
+    sk->line = 0;
+    sk->cols = 0;
+    sk->count = 0;
+    sk->pos = 0;
 }
 
 int check_map(char **str)
@@ -26,7 +27,7 @@ int check_map(char **str)
     for (int i = 0; str[i] != NULL; i++)
         for (int j = 0; str[i][j] != '\0'; j++)
             if (str[i][j] != 'O' && str[i][j] != 'P' && str[i][j] != '#' &&
-             str[i][j] != 'X' && str[i][j] != ' ' && str[i][j] != '!')
+             str[i][j] != 'X' && str[i][j] != ' ')
                 return 1;
     return 0;
 }

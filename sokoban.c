@@ -29,7 +29,7 @@ int error_handling(int ac)
 
 int main(int argc, char **av)
 {
-    struct test bla;
+    sokoban_t sk;
     int i = 0;
     char *full = NULL;
     char **str = NULL;
@@ -40,12 +40,15 @@ int main(int argc, char **av)
         help();
         return 0;
     }
-    initialisation(bla);
+    initialisation(&sk);
     full = load_file_in_mem(av[1]);
-    str = my_str_to_word_array(full, bla);
-    if (check_map(str) == 1)
+    my_str_to_word_array(full, &sk);
+    if (check_map(sk.str) == 1)
         return 84;
-    i = launch(str, full);
+    i = launch(full, &sk);
+    usleep(500000);
     endwin();
+    for (int i = 0; sk.str[i] != NULL; i++)
+        printf("%s\n", sk.str[i]);
     return i;
 }
