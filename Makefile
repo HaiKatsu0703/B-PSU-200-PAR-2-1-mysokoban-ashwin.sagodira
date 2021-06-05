@@ -6,37 +6,34 @@
 ##
 
 SRC	=	sokoban.c	\
+		src/help.c	\
 		src/init.c	\
 		src/load_file_in_mem.c	\
 		src/my_str_to_word_array.c	\
-		src/game_loop.c	\
+		src/game.c	\
 		src/movements.c	\
 		src/endgame.c
 
-OBJ	=	$(SRC:.c=.o)
+OBJ = $(SRC:.c=.o)
+
+CFLAGS += -I./include
+
+LIB	=	-L./lib/my -lmy -lncurses
 
 NAME = my_sokoban
 
+$(NAME):	$(OBJ)
+		make -C lib/my
+		gcc -o $(NAME) $(OBJ) $(LIB)
+
 all:	$(NAME)
 
-$(NAME):
-		gcc -o $(NAME) $(SRC) -I include/ -L lib/my/ -lmy -lncurses -g
-
-
-makelib:
-	make -C lib/my
-
 clean:
-	rm $(NAME)
-	rm -f *.o
-	rm -f *.c~
-	rm -f *.~
-	rm -f *.h~
-	rm -f *.gcno
-	rm -f *.gcda
+	rm -f $(OBJ)
 
 fclean: clean
+	rm -f $(NAME)
 
-re: fclean all
+re:	fclean all
 
-.PHONY: all makelib clean fclean re
+.PHONY: all clean fclean re

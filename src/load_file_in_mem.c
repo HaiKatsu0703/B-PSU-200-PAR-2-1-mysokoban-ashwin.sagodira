@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2020
-** load_file_in_mem
+** my_sokoban
 ** File description:
 ** load_file_in_mem
 */

@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2020
-** my_str_to_word_array
+** my_sokoban
 ** File description:
 ** my_str_to_word_array
 */
