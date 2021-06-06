@@ -26,6 +26,7 @@ void initialisation(sokoban_t *sk)
     sk->x = 0;
     sk->y = 0;
     sk->box = 0;
+    sk->box_f = 0;
 }
 
 int check_map(char **str)

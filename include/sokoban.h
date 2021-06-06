@@ -15,6 +15,7 @@ typedef struct sokoban_s {
     char **str;
     int **nb;
     int box;
+    int box_f;
     int x;
     int y;
     int line;
