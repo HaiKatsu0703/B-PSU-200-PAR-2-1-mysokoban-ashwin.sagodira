@@ -21,37 +21,44 @@ int verification(sokoban_t *sk)
 
 int check_2(sokoban_t *sk, int i, int j)
 {
+    int count = 0;
+
     if (sk->str[i + 1][j] == '#' && sk->str[i][j - 1] == '#' &&
         sk->nb[i][j] != 2)
-            return 1;
+            count++;
     else if (sk->str[i - 1][j] == '#' && sk->str[i][j - 1] == '#'
     && sk->nb[i][j] != 2)
-        return 1;
+        count++;
     if (sk->str[i - 1][j] == '#' && sk->str[i][j + 1] == '#' &&
     sk->nb[i][j] != 2)
-        return 1;
+        count++;
     else if (sk->str[i + 1][j] == '#' && sk->str[i][j + 1] == '#'
     && sk->nb[i][j] != 2)
-        return 1;
-    return 0;
+        count++;
+    return count;
 }
 
-int check_result(sokoban_t *sk, int i, int j)
+int check_result(sokoban_t *sk, int i, int j, int count)
 {
+    int z = 0;
+
     if (sk->str[i][j] == 'X') {
         if (sk->nb[i][j] == 1)
             sk->nb[i][j] = 2;
-        if (check_2(sk, i, j) == 1)
-            return 1;
+        z = check_2(sk, i, j);
     }
-    return 0;
+    count += z;
+    return count;
 }
 
 int check_mate(sokoban_t *sk)
 {
+    int count = 0;
+
     for (int i = 0; sk->str[i] != NULL; i++)
         for (int j = 0; sk->str[i][j] != '\0'; j++)
-            if (check_result(sk, i, j) == 1)
-                return 1;
+            count = check_result(sk, i, j, count);
+    if (count == sk->box)
+        return 1;
     return 0;
 }

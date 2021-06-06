@@ -14,6 +14,7 @@
 typedef struct sokoban_s {
     char **str;
     int **nb;
+    int box;
     int x;
     int y;
     int line;
@@ -25,7 +26,7 @@ typedef struct sokoban_s {
 
 void initialisation(sokoban_t *sk);
 int check_map(char **str);
-char *check(char *line);
+char *check(char *line, sokoban_t *sk);
 char *load_file_in_mem(char const *filepath);
 void my_str_to_word_array(char *str, sokoban_t *sk);
 int sokoban(char **av);

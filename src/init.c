@@ -25,6 +25,7 @@ void initialisation(sokoban_t *sk)
     sk->pos = 0;
     sk->x = 0;
     sk->y = 0;
+    sk->box = 0;
 }
 
 int check_map(char **str)
@@ -37,13 +38,15 @@ int check_map(char **str)
     return 0;
 }
 
-char *check(char *line)
+char *check(char *line, sokoban_t *sk)
 {
     char *new_line = NULL;
     int len = my_strlen(line);
     int pos = 0;
     int z = 0;
 
+    for (int i = 0; line[i] != '\0'; i++)
+        line[i] == 'X' ? sk->box++ : 0;
     for (pos = len; line[pos] == ' ' || line[pos] == '\n' || line[pos] == '\0';
     pos--);
     pos++;

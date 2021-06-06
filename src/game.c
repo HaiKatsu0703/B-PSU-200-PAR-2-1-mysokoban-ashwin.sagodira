@@ -85,7 +85,7 @@ int sokoban(char **av)
         my_putstr("Not a file\n");
         return 84;
     }
-    line = check(full);
+    line = check(full, &sk);
     my_str_to_word_array(line, &sk);
     if (check_map(sk.str) == 1)
         return 84;
