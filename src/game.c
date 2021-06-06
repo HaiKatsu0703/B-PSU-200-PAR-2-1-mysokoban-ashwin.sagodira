@@ -62,24 +62,14 @@ int launch(char *full, sokoban_t *sk)
     return z;
 }
 
-char *check(char *line)
+void end_free(sokoban_t *sk)
 {
-    char *new_line = NULL;
-    int len = my_strlen(line);
-    int pos = 0;
-
-    for (int i = 0; line[i] != '\0'; i++, pos++)
-        if (line[pos] == '\n' && (line[pos + 1] == '\n' || line[pos + 1]
-        == '\0'))
-            pos -= 1;
-    if (len != pos) {
-        new_line = malloc(sizeof(char) * pos);
-        for (int i = 0; i != pos; i++)
-            new_line[i] = line[i];
-        new_line[pos] = '\0';
-        return new_line;
+    for (int i = 0; i != sk->cols; i++) {
+        free(sk->str[i]);
+        free(sk->nb[i]);
     }
-    return line;
+    free(sk->str);
+    free(sk->nb);
 }
 
 int sokoban(char **av)
@@ -101,5 +91,6 @@ int sokoban(char **av)
         return 84;
     i = launch(full, &sk);
     endwin();
+    end_free(&sk);
     return i;
 }

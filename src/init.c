@@ -6,6 +6,7 @@
 */
 
 #include "sokoban.h"
+#include <stdlib.h>
 
 void initialisation(sokoban_t *sk)
 {
@@ -34,4 +35,24 @@ int check_map(char **str)
             str[i][j] != 'X' && str[i][j] != ' ')
                 return 1;
     return 0;
+}
+
+char *check(char *line)
+{
+    char *new_line = NULL;
+    int len = my_strlen(line);
+    int pos = 0;
+
+    for (int i = 0; line[i] != '\0'; i++, pos++)
+        if (line[pos] == '\n' && (line[pos + 1] == '\n' || line[pos + 1]
+        == '\0'))
+            pos -= 1;
+    if (len != pos) {
+        new_line = malloc(sizeof(char) * pos);
+        for (int i = 0; i != pos; i++)
+            new_line[i] = line[i];
+        new_line[pos] = '\0';
+        return new_line;
+    }
+    return line;
 }
