@@ -42,11 +42,11 @@ char *check(char *line)
     char *new_line = NULL;
     int len = my_strlen(line);
     int pos = 0;
+    int z = 0;
 
-    for (int i = 0; line[i] != '\0'; i++, pos++)
-        if (line[pos] == '\n' && (line[pos + 1] == '\n' || line[pos + 1]
-        == '\0'))
-            pos -= 1;
+    for (pos = len; line[pos] == ' ' || line[pos] == '\n' || line[pos] == '\0';
+    pos--);
+    pos++;
     if (len != pos) {
         new_line = malloc(sizeof(char) * pos);
         for (int i = 0; i != pos; i++)
